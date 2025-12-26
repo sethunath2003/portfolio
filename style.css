@@ -1,0 +1,624 @@
+/* ============================================
+   DevOS 2.0 - Portfolio Stylesheet
+   Pure CSS Desktop Operating System Theme
+   ============================================ */
+
+/* CSS Variables for Theme */
+:root {
+    --purple-primary: #8B5CF6;
+    --purple-dark: #6D28D9;
+    --blue-primary: #3B82F6;
+    --blue-dark: #1E40AF;
+    --green-accent: #10B981;
+    --bg-dark: #0F172A;
+    --bg-darker: #020617;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* ============================================
+   DESKTOP ENVIRONMENT
+   ============================================ */
+
+.desktop {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Animated Gradient Background */
+.desktop-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        var(--bg-darker) 0%, 
+        var(--purple-dark) 50%, 
+        var(--blue-dark) 100%);
+    animation: gradientShift 15s ease infinite;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Scanline Overlay Effect */
+.desktop-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* ============================================
+   DESKTOP ICONS
+   ============================================ */
+
+.icons-grid {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 100px);
+    gap: 30px;
+    z-index: 10;
+    padding: 20px;
+}
+
+.desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.desktop-icon:hover {
+    background: var(--glass-bg);
+    transform: translateY(-5px);
+}
+
+.icon-img {
+    font-size: 3rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    transition: var(--transition-smooth);
+}
+
+.desktop-icon:hover .icon-img {
+    transform: scale(1.1);
+    animation: iconBounce 0.6s ease;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: scale(1.1) translateY(0); }
+    50% { transform: scale(1.1) translateY(-10px); }
+}
+
+.icon-label {
+    font-size: 0.85rem;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    font-weight: 500;
+}
+
+/* ============================================
+   WINDOWS (Using :target)
+   ============================================ */
+
+.window {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.window:target {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(1);
+    animation: windowPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes windowPop {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.window-container {
+    background: rgba(30, 41, 59, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+/* Window Header */
+.window-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, var(--purple-primary), var(--blue-primary));
+    user-select: none;
+}
+
+.window-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.window-icon {
+    font-size: 1.2rem;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-close {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(239, 68, 68, 0.8);
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.btn-close:hover {
+    background: #DC2626;
+    transform: scale(1.1);
+}
+
+/* Window Content */
+.window-content {
+    padding: 24px;
+    max-height: calc(80vh - 60px);
+    overflow-y: auto;
+}
+
+/* Custom Scrollbar */
+.window-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.window-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.window-content::-webkit-scrollbar-thumb {
+    background: var(--purple-primary);
+    border-radius: 4px;
+}
+
+/* ============================================
+   CONTENT STYLES
+   ============================================ */
+
+.window-content h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--purple-primary), var(--blue-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.window-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.window-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    color: var(--green-accent);
+}
+
+.window-content p {
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.window-content strong {
+    color: var(--text-primary);
+}
+
+/* Quote Block */
+.quote {
+    background: var(--glass-bg);
+    border-left: 4px solid var(--purple-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    border-radius: 4px;
+}
+
+.quote cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-style: normal;
+    color: var(--green-accent);
+}
+
+/* Fun Fact */
+.fun-fact {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+    border: 1px solid var(--glass-border);
+}
+
+/* Terminal Style */
+.terminal-style {
+    background: #0A0E1A;
+    font-family: 'Courier New', monospace;
+    padding: 20px;
+}
+
+.code-block {
+    color: #39FF14;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.comment {
+    color: #7C3AED;
+}
+
+.success {
+    color: var(--green-accent);
+}
+
+/* Achievement Items */
+.achievement-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--glass-bg);
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition-smooth);
+}
+
+.achievement-item:hover {
+    background: rgba(139, 92, 246, 0.2);
+    transform: translateX(5px);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.achievement-item h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.achievement-item p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Lists */
+.focus-list, .goals-list, .dev-env-list {
+    list-style: none;
+    margin-left: 0;
+}
+
+.focus-list li, .goals-list li, .dev-env-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-secondary);
+}
+
+.focus-list li::before, .goals-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--purple-primary);
+    font-weight: bold;
+}
+
+.dev-env-list li::before {
+    content: '●';
+    position: absolute;
+    left: 0;
+    color: var(--green-accent);
+}
+
+/* Goals Section */
+.goals-section {
+    margin-bottom: 2rem;
+}
+
+/* Workspace Specs Table */
+.specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.specs-table tr {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.specs-table td {
+    padding: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.specs-table td:first-child {
+    width: 40%;
+    color: var(--green-accent);
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    border: 2px solid transparent;
+}
+
+.social-btn.linkedin {
+    background: #0A66C2;
+    color: white;
+}
+
+.social-btn.github {
+    background: #24292e;
+    color: white;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border-color: var(--green-accent);
+}
+
+.cta-message {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: var(--glass-bg);
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--glass-border);
+}
+
+/* ============================================
+   TASKBAR
+   ============================================ */
+
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 1000;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.taskbar-start {
+    display: flex;
+    align-items: center;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, var(--purple-primary), var(--blue-primary));
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.5);
+}
+
+.windows-logo {
+    font-size: 1.2rem;
+}
+
+.taskbar-center {
+    flex: 1;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.taskbar-end {
+    display: flex;
+    align-items: center;
+}
+
+.system-tray {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.tray-icon {
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: var(--glass-bg);
+    border-radius: 4px;
+}
+
+.clock {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--green-accent);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .icons-grid {
+        grid-template-columns: repeat(3, 80px);
+        gap: 20px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    .desktop-icon {
+        padding: 8px;
+    }
+    
+    .icon-img {
+        font-size: 2.5rem;
+    }
+    
+    .icon-label {
+        font-size: 0.75rem;
+    }
+    
+    .window {
+        width: 95%;
+        max-width: none;
+    }
+    
+    .window-content {
+        padding: 16px;
+        font-size: 0.9rem;
+    }
+    
+    .window-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .window-content h2 {
+        font-size: 1.3rem;
+    }
+    
+    .social-links {
+        flex-direction: column;
+    }
+    
+    .social-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .taskbar-center {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .icons-grid {
+        grid-template-columns: repeat(2, 70px);
+    }
+    
+    .taskbar {
+        padding: 0 8px;
+    }
+    
+    .start-btn span:last-child {
+        display: none;
+    }
+}
